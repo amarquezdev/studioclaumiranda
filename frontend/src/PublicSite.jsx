@@ -23,7 +23,7 @@ export default function PublicSite() {
       </Suspense>
       <About />
       <BrandSlider />
-      <Suspense fallback={<div className="min-h-[960px] md:min-h-[856px] bg-background" />}>
+      <Suspense fallback={<div className="min-h-[1044px] md:min-h-[856px] bg-background" />}>
         <Gallery />
       </Suspense>
       <Footer />

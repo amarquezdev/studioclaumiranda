@@ -3,13 +3,19 @@ import { X, ChevronLeft, ChevronRight } from 'lucide-react'
 import { useReveal } from '../hooks/useReveal'
 
 const items = [
+  { img: '/5s.webp', alt: 'Melena larga con balayage rubio miel, trabajo de Claudia Miranda' },
+  { img: '/6s.webp', alt: 'Cabello liso con mechas finas sobre base castaña, trabajo de Claudia Miranda' },
   { img: '/1s.webp', alt: 'Trabajo de coloración de Claudia Miranda 1' },
   { img: '/2s.webp', alt: 'Trabajo de coloración de Claudia Miranda 2' },
   { img: '/3s.webp', alt: 'Trabajo de coloración de Claudia Miranda 3' },
   { img: '/4s.webp', alt: 'Trabajo de coloración de Claudia Miranda 4' },
 ]
 
+const INTRO =
+  'Balayage, mechas y coloraciones pensadas para cada clienta: su tono, su corte y su forma de llevar el pelo. Estos son algunos de sus resultados.'
+
 const N = items.length
+const VISIBLE = 4 // images on stage at once: one large + three small
 const AUTOPLAY_MS = 5000
 const mod = (k) => ((k % N) + N) % N
 
@@ -66,6 +72,7 @@ export function Gallery() {
 
   const labelRef   = useReveal({ y: 15, duration: 1.2 })
   const headingRef = useReveal({ y: 25, delay: 0.15, duration: 1.4 })
+  const introRef   = useReveal({ y: 20, delay: 0.3,  duration: 1.3 })
   const stageRef   = useReveal({ y: 30, delay: 0.3,  duration: 1.5 })
 
   const goNext = useCallback(() => setPos((p) => p + 1), [])
@@ -102,7 +109,7 @@ export function Gallery() {
   const layout = isDesktop ? LAYOUT.desktop : LAYOUT.mobile
   // Render one off-stage slide on each side so they can animate in/out
   const slides = []
-  for (let k = pos - 1; k <= pos + N; k++) slides.push(k)
+  for (let k = pos - 1; k <= pos + VISIBLE; k++) slides.push(k)
 
   const counter = (
     <p className="font-sans text-[11px] tracking-[0.3em] text-foreground/70">
@@ -126,6 +133,7 @@ export function Gallery() {
         <div className="mb-10 text-center md:hidden">
           <p className="text-[11px] tracking-[0.3em] text-foreground/70">GALERÍA</p>
           <h2 className="mt-4 font-serif text-4xl italic text-foreground text-balance">Su Trabajo</h2>
+          <p className="mx-auto mt-4 max-w-sm text-sm leading-relaxed text-foreground/70">{INTRO}</p>
         </div>
 
         <div
@@ -141,6 +149,10 @@ export function Gallery() {
               <h2 ref={headingRef} className="mt-4 font-serif text-5xl italic text-foreground lg:text-6xl">
                 Su Trabajo
               </h2>
+              {/* Not enough room above the arrows on tablet widths */}
+              <p ref={introRef} className="mt-5 hidden max-w-md text-base leading-relaxed text-foreground/70 lg:block">
+                {INTRO}
+              </p>
             </div>
             <div className="-ml-3">{arrows}</div>
           </div>
@@ -148,7 +160,7 @@ export function Gallery() {
           {slides.map((k) => {
             const slot = k - pos
             const g = layout(slot)
-            const visible = slot >= 0 && slot < N
+            const visible = slot >= 0 && slot < VISIBLE
             const item = items[mod(k)]
             return (
               <button
