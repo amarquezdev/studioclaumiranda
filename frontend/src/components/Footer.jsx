@@ -1,60 +1,82 @@
+import { CalendarDays, Mail, MapPin, Smartphone, User } from 'lucide-react'
+
+// lucide-react no longer ships brand icons
+function InstagramIcon(props) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <rect width="20" height="20" x="2" y="2" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <path d="M17.5 6.5h.01" />
+    </svg>
+  )
+}
+
+// Text row with a leading icon; renders a link when href is given
+function Item({ icon: Icon, href, children }) {
+  const content = (
+    <>
+      <Icon className="mt-[3px] size-4 shrink-0 text-primary-foreground/60" strokeWidth={1.5} aria-hidden="true" />
+      <span className="min-w-0 break-words">{children}</span>
+    </>
+  )
+  if (!href) return <p className="flex items-start gap-3">{content}</p>
+  const external = href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {}
+  return (
+    <a href={href} {...external} className="flex w-fit items-start gap-3 transition-colors hover:text-primary-foreground">
+      {content}
+    </a>
+  )
+}
+
 export function Footer() {
   return (
     <footer className="bg-primary text-primary-foreground">
-      <div className="mx-auto max-w-7xl px-6 pb-8 pt-20 md:px-10 md:pt-24">
+      <div className="mx-auto max-w-7xl px-6 py-20 md:px-10 md:py-24">
         <div className="grid gap-12 md:grid-cols-3">
           {/* Service area */}
           <div>
             <h3 className="text-[11px] tracking-[0.25em] text-primary-foreground/60">A DOMICILIO</h3>
-            <div className="mt-6 space-y-2 text-sm leading-relaxed text-primary-foreground/80">
-              <p>Claudia Miranda, estilista</p>
-              <p>Santiago</p>
-              <p>Viña del Mar y Concón</p>
-              <p>San Vicente de Tagua Tagua</p>
+            <div className="mt-6 space-y-3 text-sm leading-relaxed text-primary-foreground/80">
+              <Item icon={User}>Claudia Miranda, estilista</Item>
+              <Item icon={MapPin}>Santiago</Item>
+              <Item icon={MapPin}>Viña del Mar y Concón</Item>
+              <Item icon={MapPin}>San Vicente de Tagua Tagua</Item>
             </div>
           </div>
 
           {/* Book */}
           <div>
             <h3 className="text-[11px] tracking-[0.25em] text-primary-foreground/60">RESERVAS</h3>
-            <div className="mt-6 space-y-2 text-sm leading-relaxed text-primary-foreground/80">
-              <p>Horario flexible, coordinado según tu disponibilidad.</p>
-              <a
-                href="https://wa.me/56958306982"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block pt-2 hover:text-primary-foreground"
-              >
-                +56 9 5830 6982
-              </a>
+            <div className="mt-6 space-y-3 text-sm leading-relaxed text-primary-foreground/80">
+              <Item icon={CalendarDays}>Horario flexible, coordinado según tu disponibilidad.</Item>
+              <Item icon={Smartphone} href="https://wa.me/56958306982">+56 9 5830 6982</Item>
             </div>
           </div>
 
           {/* Contact */}
           <div>
             <h3 className="text-[11px] tracking-[0.25em] text-primary-foreground/60">CONTACTO</h3>
-            <div className="mt-6 space-y-2 text-sm leading-relaxed text-primary-foreground/80">
-              <p>studioclaumiranda@gmail.com</p>
-              <a
-                href="https://www.instagram.com/studioclaumiranda/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block pt-2 underline underline-offset-4 hover:text-primary-foreground"
-              >
-                Instagram
-              </a>
+            <div className="mt-6 space-y-3 text-sm leading-relaxed text-primary-foreground/80">
+              <Item icon={Mail} href="mailto:studioclaumiranda@gmail.com">studioclaumiranda@gmail.com</Item>
+              <Item icon={InstagramIcon} href="https://www.instagram.com/studioclaumiranda/">Instagram</Item>
             </div>
           </div>
 
         </div>
+      </div>
 
-        {/* Site credit */}
-        <div className="mt-16 flex justify-center">
+      {/* Copyright + site credit */}
+      <div className="border-t border-primary-foreground/10 pb-24 pt-6 md:pb-6">
+        <div className="flex flex-col items-center justify-center gap-3 px-6 text-center md:flex-row md:gap-6">
+          <p className="text-[10px] tracking-[0.2em] text-primary-foreground/60">
+            © 2026 STUDIO CLAU MIRANDA — TODOS LOS DERECHOS RESERVADOS
+          </p>
+          <span aria-hidden="true" className="hidden h-3 w-px bg-primary-foreground/20 md:block" />
           <a
             href="https://macno.cl"
             target="_blank"
             rel="noopener"
-            className="inline-flex items-center gap-2 py-2 text-xs text-primary-foreground/60 transition-colors duration-300 hover:text-white focus-visible:text-white"
+            className="inline-flex shrink-0 items-center gap-2 py-2 text-xs text-primary-foreground/60 transition-colors duration-300 hover:text-white focus-visible:text-white"
           >
             <svg viewBox="0 0 118.98 88.98" fill="currentColor" aria-hidden="true" className="h-3 w-auto">
               <path
@@ -65,12 +87,6 @@ export function Footer() {
             <span>Macno · Web y Google Maps</span>
           </a>
         </div>
-      </div>
-
-      <div className="bg-background pb-24 pt-6 text-center md:pb-6">
-        <p className="text-[10px] tracking-[0.2em] text-foreground/70">
-          © 2026 STUDIO CLAU MIRANDA — TODOS LOS DERECHOS RESERVADOS
-        </p>
       </div>
     </footer>
   )
