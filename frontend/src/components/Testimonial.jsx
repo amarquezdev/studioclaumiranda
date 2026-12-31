@@ -91,11 +91,21 @@ export function Testimonial() {
 
         {/* Slider */}
         <div className="relative mt-12 w-full">
-          <div ref={reviewRef} className="min-h-[14rem] md:min-h-[11rem]">
-            <p className="mx-auto max-w-2xl font-serif text-2xl leading-relaxed text-foreground/90 md:text-[26px] md:leading-relaxed text-balance">
-              {`"${reviews[index].quote}"`}
-            </p>
-            <p className="mt-8 text-[11px] tracking-[0.25em] text-foreground/70">{reviews[index].name}</p>
+          {/* All reviews share one grid cell, so the height is always that of the
+              longest one and autoplay never shifts the content below */}
+          <div ref={reviewRef} className="grid min-h-[14rem] md:min-h-[11rem]">
+            {reviews.map((review, i) => (
+              <div
+                key={i}
+                aria-hidden={i !== index}
+                className={`[grid-area:1/1] ${i === index ? '' : 'invisible'}`}
+              >
+                <p className="mx-auto max-w-2xl font-serif text-2xl leading-relaxed text-foreground/90 md:text-[26px] md:leading-relaxed text-balance">
+                  {`"${review.quote}"`}
+                </p>
+                <p className="mt-8 text-[11px] tracking-[0.25em] text-foreground/70">{review.name}</p>
+              </div>
+            ))}
           </div>
 
           {/* Arrows */}

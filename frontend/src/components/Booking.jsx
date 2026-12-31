@@ -293,6 +293,7 @@ export function Booking() {
   const [validatingSlot, setValidatingSlot] = useState(false)
   const [slotsRefreshKey, setSlotsRefreshKey] = useState(0)
   const [retrying, setRetrying]             = useState(false)
+  const [loadFailed, setLoadFailed]         = useState(false)
   const [error, setError]                   = useState('')
 
   // Cart: [{ service, options: [] }]
@@ -365,7 +366,7 @@ export function Booking() {
           setRetrying(true)
           setTimeout(() => load(attempt + 1), 7000)
         } else {
-          setError('No se pudo conectar con el servidor. Recarga la página.')
+          setLoadFailed(true)
           setRetrying(false)
           setLoadingInit(false)
         }
@@ -586,15 +587,31 @@ export function Booking() {
             )}
 
             {/* ── Lista mobile / grid desktop ── */}
-            {loadingInit ? (
-              <>
+            {loadingInit || loadFailed ? (
+              /* Los mensajes van superpuestos al skeleton para que la sección no cambie de alto */
+              <div className="relative">
                 {retrying && (
-                  <p className="text-center text-xs text-foreground/40 tracking-widest mb-6 animate-pulse">
+                  <p className="absolute inset-x-0 -top-6 text-center text-xs text-foreground/40 tracking-widest animate-pulse">
                     CARGANDO SERVICIOS, UN MOMENTO…
                   </p>
                 )}
+                {loadFailed && (
+                  <div role="status" className="absolute inset-0 flex flex-col items-center justify-center border border-border bg-card px-6 text-center">
+                    <p className="max-w-sm text-base leading-relaxed text-muted-foreground">
+                      No pudimos cargar los servicios en este momento. Puedes reservar directamente por WhatsApp.
+                    </p>
+                    <a
+                      href="https://wa.me/56958306982"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-6 bg-primary px-8 py-4 text-[11px] uppercase tracking-[0.2em] text-primary-foreground transition-opacity hover:opacity-90"
+                    >
+                      Reservar por WhatsApp
+                    </a>
+                  </div>
+                )}
                 {/* Skeleton mobile */}
-                <div className="md:hidden border border-border divide-y divide-border">
+                <div className={cn('md:hidden border border-border divide-y divide-border', loadFailed && 'invisible')}>
                   {Array.from({ length: 5 }).map((_, i) => (
                     <div key={i} className="flex items-center gap-3 px-4 py-4 animate-pulse">
                       <div className="w-8 h-8 rounded bg-muted shrink-0" />
@@ -610,7 +627,7 @@ export function Booking() {
                   ))}
                 </div>
                 {/* Skeleton desktop */}
-                <div className="hidden md:grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                <div className={cn('hidden md:grid gap-6 sm:grid-cols-2 lg:grid-cols-4', loadFailed && 'invisible')}>
                   {Array.from({ length: 4 }).map((_, i) => (
                     <div key={i} className="flex flex-col border border-border bg-card px-8 py-12 animate-pulse">
                       <div className="size-7 rounded bg-muted" />
@@ -623,7 +640,7 @@ export function Booking() {
                     </div>
                   ))}
                 </div>
-              </>
+              </div>
             ) : (
               <>
                 {/* ── Mobile: lista compacta ── */}

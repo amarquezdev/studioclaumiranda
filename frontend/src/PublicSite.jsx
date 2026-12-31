@@ -18,12 +18,12 @@ export default function PublicSite() {
       <SiteHeader />
       <Hero />
       <Testimonial />
-      <Suspense fallback={<div className="min-h-[480px] bg-background" />}>
+      <Suspense fallback={<div className="min-h-[583px] md:min-h-[703px] bg-background" />}>
         <Booking />
       </Suspense>
       <About />
       <BrandSlider />
-      <Suspense fallback={<div className="min-h-[400px] bg-background" />}>
+      <Suspense fallback={<div className="min-h-[960px] md:min-h-[856px] bg-background" />}>
         <Gallery />
       </Suspense>
       <Footer />
