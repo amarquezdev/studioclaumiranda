@@ -16,7 +16,7 @@ const INTRO =
 
 const N = items.length
 const VISIBLE = 4 // images on stage at once: one large + three small
-const AUTOPLAY_MS = 5000
+const AUTOPLAY_MS = 3500
 const mod = (k) => ((k % N) + N) % N
 
 // Slot geometry, in % of the stage box. Slot 0 is the large image,
@@ -170,7 +170,7 @@ export function Gallery() {
                 aria-hidden={!visible}
                 onClick={() => (slot === 0 ? setActive(mod(k)) : setPos(k))}
                 aria-label={slot === 0 ? `Ampliar imagen ${mod(k) + 1}` : `Ver imagen ${mod(k) + 1}`}
-                className={`group absolute overflow-hidden transition-all duration-[1100ms] ease-[cubic-bezier(0.65,0,0.35,1)] focus:outline-none ${
+                className={`group absolute overflow-hidden transition-all duration-[900ms] ease-[cubic-bezier(0.65,0,0.35,1)] focus:outline-none ${
                   slot === 0 ? 'z-10 cursor-zoom-in' : 'z-0'
                 }`}
                 style={{

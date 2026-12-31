@@ -38,9 +38,7 @@ export function Footer() {
             <h3 className="text-[11px] tracking-[0.25em] text-primary-foreground/60">A DOMICILIO</h3>
             <div className="mt-6 space-y-3 text-sm leading-relaxed text-primary-foreground/80">
               <Item icon={User}>Claudia Miranda, estilista</Item>
-              <Item icon={MapPin}>Santiago</Item>
-              <Item icon={MapPin}>Viña del Mar y Concón</Item>
-              <Item icon={MapPin}>San Vicente de Tagua Tagua</Item>
+              <Item icon={MapPin}>Santiago, Viña del Mar, Reñaca, Concón y San Vicente de Tagua Tagua</Item>
             </div>
           </div>
 
@@ -69,7 +67,7 @@ export function Footer() {
       <div className="border-t border-primary-foreground/10 pb-24 pt-6 md:pb-6">
         <div className="flex flex-col items-center justify-center gap-3 px-6 text-center md:flex-row md:gap-6">
           <p className="text-[10px] tracking-[0.2em] text-primary-foreground/60">
-            © 2026 STUDIO CLAU MIRANDA — TODOS LOS DERECHOS RESERVADOS
+            © {new Date().getFullYear()} STUDIO CLAU MIRANDA — TODOS LOS DERECHOS RESERVADOS
           </p>
           <span aria-hidden="true" className="hidden h-3 w-px bg-primary-foreground/20 md:block" />
           <a

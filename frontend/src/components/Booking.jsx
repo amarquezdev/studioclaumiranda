@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { flushSync } from 'react-dom'
 import { Scissors, Sparkles, Palette, Droplets, Wand2, Wind, RefreshCw, ChevronLeft, ChevronRight, Check, X } from 'lucide-react'
 import { getServices, getBarbers, getBusinessHours, getAvailability, guestCreateAppointment, getBlockedDates, getServiceTypes } from '../api/client'
 import { cn } from '../lib/utils'
@@ -279,6 +280,10 @@ function Field({ label, type='text', value, onChange, required, placeholder }) {
 
 // ── Main component ─────────────────────────────────────────────────────────
 
+// Servicios visibles antes de "Ver más"
+const MOBILE_LIMIT  = 5
+const DESKTOP_LIMIT = 8 // dos filas de cuatro
+
 export function Booking() {
   const [step, setStep]                     = useState(1)
   const [services, setServices]             = useState([])
@@ -294,6 +299,7 @@ export function Booking() {
   const [slotsRefreshKey, setSlotsRefreshKey] = useState(0)
   const [retrying, setRetrying]             = useState(false)
   const [loadFailed, setLoadFailed]         = useState(false)
+  const [showAll, setShowAll]               = useState(false)
   const [error, setError]                   = useState('')
 
   // Cart: [{ service, options: [] }]
@@ -384,6 +390,21 @@ export function Booking() {
       .catch(() => setSlots([]))
       .finally(() => setLoadingSlots(false))
   }, [selectedDate, selectedBarber, cart, slotsRefreshKey])
+
+  // ── Lista de servicios acortada ────────────────────────────────────────────
+
+  const filteredServices = services.filter(s => activeType === null || s.service_type_id === activeType)
+  // Los servicios ya seleccionados se muestran siempre, aunque la lista esté acortada
+  const visibleServices = (limit) =>
+    showAll ? filteredServices : filteredServices.filter((s, i) => i < limit || cartHasService(s.id))
+
+  const toggleShowAll = () => {
+    const collapsing = showAll
+    // flushSync: la lista ya debe estar contraída al calcular la posición
+    flushSync(() => setShowAll(!collapsing))
+    // Al contraer, volver al inicio de la sección para no quedar más abajo en la página
+    if (collapsing) document.getElementById('book')?.scrollIntoView({ behavior: 'instant' })
+  }
 
   // ── Actions ────────────────────────────────────────────────────────────────
 
@@ -645,9 +666,7 @@ export function Booking() {
               <>
                 {/* ── Mobile: lista compacta ── */}
                 <div className={cn('md:hidden border border-border divide-y divide-border', cart.length > 0 && 'mb-24')}>
-                  {services
-                    .filter(s => activeType === null || s.service_type_id === activeType)
-                    .map((s, i) => {
+                  {visibleServices(MOBILE_LIMIT).map(s => {
                       const Icon   = getServiceIcon(s)
                       const inCart = cartHasService(s.id)
                       return (
@@ -696,13 +715,17 @@ export function Booking() {
                         </button>
                       )
                     })}
+                  {filteredServices.length > MOBILE_LIMIT && (
+                    <button type="button" onClick={toggleShowAll} aria-expanded={showAll}
+                      className="w-full bg-card px-4 py-4 text-[11px] uppercase tracking-[0.2em] text-foreground transition-colors active:bg-primary/10">
+                      {showAll ? 'Ver menos' : `Ver más (${filteredServices.length - visibleServices(MOBILE_LIMIT).length})`}
+                    </button>
+                  )}
                 </div>
 
                 {/* ── Desktop: grid de cards ── */}
                 <div className="hidden md:grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                  {services
-                    .filter(s => activeType === null || s.service_type_id === activeType)
-                    .map((s, i) => {
+                  {visibleServices(DESKTOP_LIMIT).map(s => {
                       const Icon   = getServiceIcon(s)
                       const inCart = cartHasService(s.id)
                       return (
@@ -752,6 +775,14 @@ export function Booking() {
                       )
                     })}
                 </div>
+                {filteredServices.length > DESKTOP_LIMIT && (
+                  <div className="mt-10 hidden text-center md:block">
+                    <button type="button" onClick={toggleShowAll} aria-expanded={showAll}
+                      className="border border-primary px-10 py-4 text-[11px] uppercase tracking-[0.2em] text-primary transition-colors hover:bg-primary hover:text-primary-foreground">
+                      {showAll ? 'Ver menos' : `Ver más (${filteredServices.length - visibleServices(DESKTOP_LIMIT).length})`}
+                    </button>
+                  </div>
+                )}
               </>
             )}
 

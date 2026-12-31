@@ -43,7 +43,7 @@ export function About() {
 
           <p ref={text2Ref} className="mt-4 text-sm leading-relaxed text-foreground/70">
             Hoy lleva esa experiencia directamente a tu casa. Atiende a domicilio en Santiago,
-            Viña del Mar, Concón y San Vicente de Tagua Tagua, con la dedicación de un servicio
+            Viña del Mar, Reñaca, Concón y San Vicente de Tagua Tagua, con la dedicación de un servicio
             profesional y la comodidad de tu propio espacio. Cada coloración y tratamiento se
             diseña a tu medida, con productos de la más alta calidad.
           </p>
