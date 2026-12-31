@@ -1,7 +1,7 @@
 export function Footer() {
   return (
     <footer className="bg-primary text-primary-foreground">
-      <div className="mx-auto max-w-7xl px-6 py-20 md:px-10 md:py-24">
+      <div className="mx-auto max-w-7xl px-6 pb-8 pt-20 md:px-10 md:pt-24">
         <div className="grid gap-12 md:grid-cols-3">
           {/* Service area */}
           <div>
@@ -46,6 +46,24 @@ export function Footer() {
             </div>
           </div>
 
+        </div>
+
+        {/* Site credit */}
+        <div className="mt-16 flex justify-center">
+          <a
+            href="https://macno.cl"
+            target="_blank"
+            rel="noopener"
+            className="inline-flex items-center gap-2 py-2 text-xs text-primary-foreground/60 transition-colors duration-300 hover:text-white focus-visible:text-white"
+          >
+            <svg viewBox="0 0 118.98 88.98" fill="currentColor" aria-hidden="true" className="h-3 w-auto">
+              <path
+                transform="translate(-90.456 -107.832)"
+                d="M93.56 182.044v-14.767h29.346v29.534H93.56zM180.092 151.945V107.832h29.346v88.226h-29.346zM123.752 162.385 90.456 129.089l20.786-20.786 66.686 66.686-20.786 20.693z"
+              />
+            </svg>
+            <span>Macno · Web y Google Maps</span>
+          </a>
         </div>
       </div>
 
